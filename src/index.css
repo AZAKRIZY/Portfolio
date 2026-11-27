@@ -1,28 +1,92 @@
 @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
 
+/* ---------- Theme tokens ---------- */
+/* The active theme is set on <html data-theme="..."> before first paint (see index.html). */
+:root {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #0e0e10;
+  --surface-raised: #18181b;
+  --surface-strong: #282732;
+  --line: #1c1c21;
+  --field: #2d2d38;
+  --field-placeholder: #839cb5;
+  --fg: #ffffff;
+  --fg-muted: #d9ecff;
+  --accent: #d9ecff;
+  --on-accent: #000000;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --surface-raised: #eef1f5;
+  --surface-strong: #e3e8ef;
+  --line: #e2e6ec;
+  --field: #eef1f5;
+  --field-placeholder: #7b8794;
+  --fg: #0b0d12;
+  --fg-muted: #3f4b5b;
+  --accent: #0f172a;
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --font-sans: "Mona Sans", sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-placeholder: var(--field-placeholder);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+/* ---------- Theme switching ---------- */
+/* View-transition reveal: the new theme grows in a circle (animated from useTheme). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Fallback for browsers without view transitions: a short color cross-fade. */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 400ms ease,
+    color 400ms ease,
+    border-color 400ms ease,
+    filter 400ms ease !important;
+}
+
+/* Dark artwork flipped for the light theme; hue-rotate keeps the original hues
+   (purple glow) instead of their inverted complements. The 3D globe is re-tinted in Earth.tsx. */
+[data-theme="light"] .invert-on-light {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- Base ---------- */
 html,
 body {
   width: 100dvw;
   overflow-x: hidden;
-  background-color: black;
-  color: white;
+  background-color: var(--page);
+  color: var(--fg);
   scroll-behavior: smooth;
   font-family: "Mona Sans", sans-serif;
 }
 
 section {
   width: 100dvw;
-}
-
-@theme {
-  --font-sans: "Mona Sans", sans-serif;
-  --color-white-50: #d9ecff;
-  --color-black-50: #1c1c21;
-  --color-black-100: #0e0e10;
-  --color-black-200: #282732;
-  --color-blue-50: #839cb5;
-  --color-blue-100: #2d2d38;
 }
 
 @layer utilities {
@@ -35,6 +99,7 @@ section {
   @apply w-full max-w-6xl mx-auto;
 }
 
+/* ---------- Components ---------- */
 @layer components {
   .padding-x {
     @apply px-5 md:px-10;
@@ -69,7 +134,7 @@ section {
   }
 
   .hero-badge {
-    @apply bg-black-200 py-1.5 px-4 rounded-full w-fit text-xs md:text-sm text-nowrap;
+    @apply bg-surface-strong py-1.5 px-4 rounded-full w-fit text-xs md:text-sm text-nowrap;
   }
 
   .hero-3d-layout {
@@ -80,7 +145,7 @@ section {
     @apply fixed w-full left-1/2 py-4 px-5 md:px-20 -translate-x-1/2 z-[100] transition-all duration-300 ease-in-out;
 
     &.scrolled {
-      @apply top-0 bg-black;
+      @apply top-0 bg-page/85 backdrop-blur-md;
     }
 
     &.not-scrolled {
@@ -92,7 +157,7 @@ section {
     }
 
     .logo {
-      @apply text-white-50 text-base md:text-xl font-semibold whitespace-nowrap transition-transform duration-300 hover:scale-105;
+      @apply text-fg-muted text-sm sm:text-base md:text-xl font-semibold whitespace-nowrap transition-transform duration-300 hover:scale-105;
     }
 
     nav.desktop {
@@ -102,28 +167,57 @@ section {
         @apply flex space-x-8;
 
         li {
-          @apply text-white-50 relative;
+          @apply text-fg-muted relative;
 
           span {
-            @apply transition-colors duration-300 hover:text-white;
+            @apply transition-colors duration-300 hover:text-fg;
           }
 
           .underline {
-            @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full;
+            @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-fg transition-all duration-300 group-hover:w-full;
           }
         }
       }
     }
 
+    .actions {
+      @apply flex items-center gap-2 md:gap-3;
+    }
+
+    /* Icon-only below `sm` so name, theme toggle and contact fit on small phones. */
     .contact-btn {
       @apply flex;
 
       .inner {
-        @apply px-4 py-1.5 rounded-lg bg-white text-black text-sm md:text-base whitespace-nowrap group-hover:bg-black-50 transition-colors duration-300;
+        @apply flex items-center justify-center size-9 sm:size-auto sm:px-4 sm:py-1.5 rounded-lg bg-fg text-page
+          text-sm md:text-base whitespace-nowrap transition-colors duration-300
+          group-hover:bg-surface-strong group-hover:text-fg;
 
-        span {
-          @apply group-hover:text-white transition-colors duration-300;
+        svg {
+          @apply size-[18px] sm:hidden;
         }
+
+        .label {
+          @apply hidden sm:inline;
+        }
+      }
+    }
+  }
+
+  .theme-toggle {
+    @apply relative size-9 md:size-10 shrink-0 rounded-full border border-line bg-surface text-fg
+      flex items-center justify-center cursor-pointer transition-colors duration-300
+      hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg;
+
+    .theme-toggle-icon {
+      @apply absolute size-[18px] md:size-5 transition-all duration-500 ease-in-out;
+
+      &.is-visible {
+        @apply opacity-100 rotate-0 scale-100;
+      }
+
+      &.is-hidden {
+        @apply opacity-0 -rotate-90 scale-50;
       }
     }
   }
@@ -139,7 +233,7 @@ section {
       @apply h-full flex flex-col justify-between;
 
       .image-wrapper {
-        @apply relative aspect-video overflow-hidden rounded-xl;
+        @apply relative aspect-video overflow-hidden rounded-xl border border-line;
 
         img {
           @apply w-full h-full object-cover object-top;
@@ -154,7 +248,7 @@ section {
         }
 
         .project-link {
-          @apply text-white font-semibold underline underline-offset-4 hover:text-white-50 transition-colors duration-300;
+          @apply text-fg font-semibold underline underline-offset-4 hover:text-fg-muted transition-colors duration-300;
         }
       }
     }
@@ -165,38 +259,38 @@ section {
   }
 
   .cta-button {
-    @apply px-4 py-3 rounded-lg bg-black-200 flex justify-center items-center relative cursor-pointer overflow-hidden;
+    @apply px-4 py-3 rounded-lg bg-surface-strong flex justify-center items-center relative cursor-pointer overflow-hidden;
 
     .bg-circle {
       @apply absolute -right-10 origin-center top-1/2 -translate-y-1/2
         w-[120%] h-[120%] group-hover:size-10 group-hover:right-10
-        rounded-full bg-white-50 transition-all duration-500;
+        rounded-full bg-accent transition-all duration-500;
     }
 
     .text {
-      @apply uppercase text-sm md:text-base text-black transition-all duration-500
-        group-hover:text-white-50 group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5;
+      @apply uppercase text-sm md:text-base text-on-accent transition-all duration-500
+        group-hover:text-fg group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5;
     }
 
     .arrow-wrapper {
-      @apply group-hover:bg-white-50 size-10 rounded-full absolute right-10 top-1/2
+      @apply group-hover:bg-accent text-on-accent size-10 rounded-full absolute right-10 top-1/2
         -translate-y-1/2 flex justify-center items-center overflow-hidden;
 
-      img {
+      svg {
         @apply size-5 xl:-translate-y-32 translate-y-0 animate-bounce group-hover:translate-y-0 transition-all duration-500;
       }
     }
   }
 
   .card-border {
-    @apply border border-black-50 bg-black-100;
+    @apply border border-line bg-surface;
   }
 
   .tech-card-content {
     @apply flex flex-col justify-center items-center gap-4 py-8 px-4;
 
     & p {
-      @apply text-sm md:text-base font-semibold text-white-50 text-center;
+      @apply text-sm md:text-base font-semibold text-fg-muted text-center;
     }
   }
 
@@ -214,17 +308,17 @@ section {
 
   form {
     label {
-      @apply block text-white-50 text-sm mb-2;
+      @apply block text-fg-muted text-sm mb-2;
     }
 
     input,
     textarea {
-      @apply w-full px-4 py-3 text-sm md:text-base placeholder:text-blue-50 bg-blue-100 rounded-md;
+      @apply w-full px-4 py-3 text-sm md:text-base text-fg placeholder:text-field-placeholder bg-field rounded-md;
     }
   }
 
   .footer {
-    @apply my-10 md:mt-20 mt-10 text-white-50 text-sm md:text-base px-5 md:px-20 flex items-center justify-center;
+    @apply my-10 md:mt-20 mt-10 text-fg-muted text-sm md:text-base px-5 md:px-20 flex items-center justify-center;
 
     .footer-container {
       @apply page-container grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0;
@@ -238,7 +332,7 @@ section {
       @apply flex items-center justify-center gap-5;
 
       .icon {
-        @apply border border-black-50 bg-black-100 flex justify-center items-center rounded-xl size-10 md:size-12 cursor-pointer transition-all duration-500 hover:bg-black-50;
+        @apply border border-line bg-surface flex justify-center items-center rounded-xl size-10 md:size-12 cursor-pointer transition-all duration-500 hover:bg-surface-raised;
       }
 
       img {
@@ -248,7 +342,7 @@ section {
   }
 }
 
-/* Hero word slider */
+/* ---------- Hero word slider ---------- */
 .slide {
   display: inline-block;
   flex-direction: column;
@@ -270,5 +364,11 @@ section {
   }
   87% {
     transform: translateY(-70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    animation: none;
   }
 }

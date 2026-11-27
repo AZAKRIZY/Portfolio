@@ -9,6 +9,7 @@ import * as THREE from 'three'
 import React from 'react'
 import { useGLTF, useAnimations } from '@react-three/drei'
 import type { GLTF } from 'three-stdlib'
+import { useTheme, type Theme } from '../../hooks/useTheme'
 
 type ActionName = 'Take 01'
 
@@ -36,14 +37,50 @@ type GLTFResult = GLTF & {
   animations: GLTFAction[]
 }
 
+/* The hologram glows light cyan, which suits the dark page but washes out on a light one.
+   In light mode each material is re-tinted to a deeper cyan, with the white diffuse removed
+   (the spotlight would wash it out) and opacity raised so thin lines stay readable. */
+const LIGHT_EMISSIVE = new THREE.Color('#0891b2')
+const LIGHT_DIFFUSE = new THREE.Color('#000000')
+const LIGHT_OPACITY_BOOST = 1.8
+
+type MaterialLook = Pick<THREE.MeshStandardMaterial, 'color' | 'emissive' | 'opacity'>
+
+const originalLooks = new WeakMap<THREE.MeshStandardMaterial, MaterialLook>()
+
+const rememberLook = (material: THREE.MeshStandardMaterial) => {
+  if (!originalLooks.has(material)) {
+    originalLooks.set(material, {
+      color: material.color.clone(),
+      emissive: material.emissive.clone(),
+      opacity: material.opacity,
+    })
+  }
+  return originalLooks.get(material)!
+}
+
+const tintForTheme = (material: THREE.MeshStandardMaterial, theme: Theme) => {
+  const original = rememberLook(material)
+  const isLight = theme === 'light'
+  material.color.copy(isLight ? LIGHT_DIFFUSE : original.color)
+  material.emissive.copy(isLight ? LIGHT_EMISSIVE : original.emissive)
+  material.opacity = isLight ? Math.min(1, original.opacity * LIGHT_OPACITY_BOOST) : original.opacity
+}
+
 export function Earth(props: React.ComponentProps<'group'>) {
   const group = React.useRef<THREE.Group>(null)
   const { nodes, materials, animations } = useGLTF('/models/earth.glb') as unknown as GLTFResult
   const { actions } = useAnimations(animations, group)
 
+  const { theme } = useTheme()
+
   React.useEffect(() => {
     actions['Take 01']?.play()
   }, [actions])
+
+  React.useEffect(() => {
+    Object.values(materials).forEach((material) => tintForTheme(material, theme))
+  }, [materials, theme])
 
   return (
     <group ref={group} {...props} dispose={null}>

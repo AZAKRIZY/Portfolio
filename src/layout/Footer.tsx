@@ -16,7 +16,7 @@ const Footer = () => (
             aria-label={name}
             className="icon"
           >
-            <img src={icon} alt="" />
+            <img src={icon} alt="" className="invert-on-light" />
           </a>
         ))}
       </div>

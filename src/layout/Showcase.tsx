@@ -26,7 +26,7 @@ const ProjectCard = ({ title, description, image, imageAlt, url }: Project) => (
     </ExternalLink>
     <div className="text-content">
       <h2>{title}</h2>
-      <p className="text-white-50 text-base md:text-lg leading-relaxed max-w-3xl">
+      <p className="text-fg-muted text-base md:text-lg leading-relaxed max-w-3xl">
         {description}{" "}
         <ExternalLink href={url} className="project-link">
           {new URL(url).hostname} ↗

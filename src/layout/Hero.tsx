@@ -26,7 +26,7 @@ const Hero = () => {
   return (
     <section id="hero" className="relative overflow-hidden padding-x-lg">
       <div className="absolute inset-0 z-0">
-        <img src={bg} alt="" className="w-full h-full object-cover opacity-70" />
+        <img src={bg} alt="" className="w-full h-full object-cover opacity-70 invert-on-light" />
       </div>
 
       <div className="hero-layout">
@@ -53,7 +53,7 @@ const Hero = () => {
               </h1>
             </div>
 
-            <p className="text-white-50 md:text-lg text-base max-w-md mx-auto md:mx-0 leading-relaxed">
+            <p className="text-fg-muted md:text-lg text-base max-w-md mx-auto md:mx-0 leading-relaxed">
               Hi, I'm Luca, an ambitious React developer based in Madagascar.
             </p>
 

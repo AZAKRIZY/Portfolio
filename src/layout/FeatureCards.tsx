@@ -9,8 +9,8 @@ const FeatureCards = () => (
             <img src={icon} alt="" />
           </div>
           <div>
-            <h3 className="text-white text-lg md:text-xl font-semibold mb-1">{title}</h3>
-            <p className="text-white-50 text-sm md:text-base leading-relaxed">{description}</p>
+            <h3 className="text-fg text-lg md:text-xl font-semibold mb-1">{title}</h3>
+            <p className="text-fg-muted text-sm md:text-base leading-relaxed">{description}</p>
           </div>
         </div>
       ))}

@@ -1,32 +1,21 @@
-
-import "./App.css";
-
-import Navbar from "./componnents/Navbar";
-
+import Navbar from "./components/Navbar";
 import Contact from "./layout/Contact";
-import FeatureCards from "./layout/featureCards";
+import FeatureCards from "./layout/FeatureCards";
 import Footer from "./layout/Footer";
-
 import Hero from "./layout/Hero";
 import Showcase from "./layout/Showcase";
-import TechStack from "./layout/techStack";
+import TechStack from "./layout/TechStack";
 
-
-
-
-function App() {
-  return (
-    <>
+const App = () => (
+  <>
     <Navbar />
-
-    <Hero/>
-    <Showcase/>
-    <FeatureCards/>
+    <Hero />
+    <Showcase />
+    <FeatureCards />
     <TechStack />
     <Contact />
-    <Footer/>
-    </>
-  );
-}
+    <Footer />
+  </>
+);
 
 export default App;

@@ -2,28 +2,9 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import mmsduck from "../assets/images/mmsduck.jpg";
+import { PROJECTS, type Project } from "../constants";
 
 gsap.registerPlugin(ScrollTrigger);
-
-type Project = {
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  url: string;
-};
-
-const PROJECTS: Project[] = [
-  {
-    title: "MMSDuck, a simple SMS API for Madagascar",
-    description:
-      "Send transactional SMS (OTP codes, order confirmations, account alerts) to Orange, Yas and Airtel numbers through one API, with queueing, delivery receipts and signed webhooks.",
-    image: mmsduck,
-    imageAlt: "MMSDuck landing page",
-    url: "https://mmsduck.com",
-  },
-];
 
 const SCROLL_START = "top bottom-=100";
 const CARD_STAGGER_SECONDS = 0.3;

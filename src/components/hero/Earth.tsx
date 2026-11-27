@@ -41,11 +41,8 @@ export function Earth(props: React.ComponentProps<'group'>) {
   const { nodes, materials, animations } = useGLTF('/models/earth.glb') as unknown as GLTFResult
   const { actions } = useAnimations(animations, group)
 
-  // Optional: Start animation on mount
   React.useEffect(() => {
-    if (actions['Take 01']) {
-      actions['Take 01']?.play()
-    }
+    actions['Take 01']?.play()
   }, [actions])
 
   return (

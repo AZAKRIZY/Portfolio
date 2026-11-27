@@ -1,30 +1,32 @@
-import { SocialImgs } from "../componnents/constants"
+import { SOCIAL_LINKS } from "../constants";
 
-const Footer = () => {
-  return (
-    <footer className="footer">
-        <div className="footer-container">
-            <div className="flex flex-col items-center">
-                <a href="/">Visit my blog</a>
+const Footer = () => (
+  <footer className="footer">
+    <div className="footer-container">
+      <div className="flex flex-col items-center">
+        <a href="/">Visit my blog</a>
+      </div>
+      <div className="socials">
+        {SOCIAL_LINKS.map(({ name, icon, url }) => (
+          <a
+            key={name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            className="icon"
+          >
+            <img src={icon} alt="" />
+          </a>
+        ))}
+      </div>
+      <div className="flex flex-col justify-center">
+        <p className="text-center md:text-end">
+          ©{new Date().getFullYear()} Luca | All rights reserved
+        </p>
+      </div>
+    </div>
+  </footer>
+);
 
-            </div>
-            <div className="socials">
-                {SocialImgs.map((img)=>(
-                    <a className="icon" target="_blank" href={img.path} key={img.image}> 
-                    <img src={img.image} alt="" />
-                    </a>
-                ))}
-            </div>
-            <div className="flex flex-col justify-center">
-                <p className="text-center md:text-end">
-                    ©{new Date().getFullYear()} Luca | All right reserved
-
-                </p>
-
-            </div>
-        </div>
-    </footer>
-  )
-}
-
-export default Footer
+export default Footer;

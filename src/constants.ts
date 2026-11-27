@@ -2,11 +2,11 @@ import chat from "./assets/images/chat.png";
 import fb from "./assets/images/fb.png";
 import insta from "./assets/images/insta.png";
 import linkedIn from "./assets/images/linkedin.png";
-import flask from "./assets/images/logos/flask.png";
-import git from "./assets/images/logos/git.svg";
-import node from "./assets/images/logos/node.png";
-import react from "./assets/images/logos/react.png";
-import tailwind from "./assets/images/logos/tailwind.svg";
+import docker from "./assets/images/logos/docker.svg";
+import go from "./assets/images/logos/go.svg";
+import nestjs from "./assets/images/logos/nestjs.svg";
+import nextjs from "./assets/images/logos/nextjs.svg";
+import typescript from "./assets/images/logos/typescript.svg";
 import mmsduck from "./assets/images/mmsduck.jpg";
 import seo from "./assets/images/seo.png";
 import time from "./assets/images/time.png";
@@ -74,11 +74,11 @@ export const ABILITIES: Ability[] = [
 ];
 
 export const TECH_STACK: Technology[] = [
-  { name: "React", icon: react },
-  { name: "Tailwind CSS", icon: tailwind },
-  { name: "Git", icon: git },
-  { name: "Node.js", icon: node },
-  { name: "Flask", icon: flask },
+  { name: "Next.js", icon: nextjs },
+  { name: "NestJS", icon: nestjs },
+  { name: "Golang", icon: go },
+  { name: "TypeScript", icon: typescript },
+  { name: "Docker", icon: docker },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

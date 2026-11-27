@@ -59,14 +59,14 @@ const Contact = () => {
 
   return (
     <section id="contact" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
+      <div className="page-container">
         <TitleHeader
           title="Get in Touch – Let's Connect"
           sub="💬 Have questions or ideas? Let's talk! 🚀"
         />
-        <div className="mt-16">
-          <div className="flex-center card-border rounded-xl p-10">
-            <form onSubmit={handleSubmit} className="w-full flex flex-col gap-7">
+        <div className="mt-12 max-w-2xl mx-auto">
+          <div className="card-border rounded-xl p-6 md:p-8">
+            <form onSubmit={handleSubmit} className="w-full flex flex-col gap-5">
               <div>
                 <label htmlFor="name">Your name</label>
                 <input

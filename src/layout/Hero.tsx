@@ -24,13 +24,13 @@ const Hero = () => {
   });
 
   return (
-    <section id="hero" className="relative overflow-hidden">
+    <section id="hero" className="relative overflow-hidden padding-x-lg">
       <div className="absolute inset-0 z-0">
         <img src={bg} alt="" className="w-full h-full object-cover opacity-70" />
       </div>
 
       <div className="hero-layout">
-        <header className="flex flex-col justify-center md:w-1/2 w-full padding-x-lg text-center md:text-left">
+        <header className="flex flex-col justify-center md:w-1/2 w-full text-center md:text-left">
           <div className="flex flex-col gap-6">
             <div className="hero-text">
               <h1 className="flex md:inline flex-col gap-7">
@@ -53,7 +53,7 @@ const Hero = () => {
               </h1>
             </div>
 
-            <p className="text-white-50 md:text-xl text-base max-w-lg mx-auto md:mx-0 leading-relaxed">
+            <p className="text-white-50 md:text-lg text-base max-w-md mx-auto md:mx-0 leading-relaxed">
               Hi, I'm Luca, an ambitious React developer based in Madagascar.
             </p>
 
@@ -61,7 +61,7 @@ const Hero = () => {
               <Button
                 text="See my Work"
                 onClick={scrollToWork}
-                className="md:w-72 md:h-14 w-60 h-12"
+                className="md:w-60 md:h-12 w-52 h-11"
               />
             </div>
           </div>

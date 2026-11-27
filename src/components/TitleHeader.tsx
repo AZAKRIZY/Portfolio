@@ -4,11 +4,11 @@ type TitleHeaderProps = {
 };
 
 const TitleHeader = ({ title, sub }: TitleHeaderProps) => (
-  <div className="flex flex-col items-center gap-5">
+  <div className="flex flex-col items-center gap-4">
     <div className="hero-badge">
       <p>{sub}</p>
     </div>
-    <div className="font-semibold md:text-5xl text-3xl text-center">{title}</div>
+    <h2 className="font-semibold md:text-4xl text-2xl text-center">{title}</h2>
   </div>
 );
 

@@ -40,23 +40,18 @@ const TechStack = () => {
 
   return (
     <div id="technology" ref={sectionRef} className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
+      <div className="page-container">
         <div className="tech-title">
           <TitleHeader title="My preferred techstack" sub="What I'm an expert in" />
         </div>
         <div className="tech-grid">
           {TECH_STACK.map(({ name, icon }) => (
-            <div
-              key={name}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
+            <div key={name} className="card-border tech-card rounded-2xl">
               <div className="tech-card-content">
                 <div className="tech-icon-wrapper">
                   <img src={icon} alt="" />
                 </div>
-                <div className="padding-x w-full">
-                  <p>{name}</p>
-                </div>
+                <p>{name}</p>
               </div>
             </div>
           ))}

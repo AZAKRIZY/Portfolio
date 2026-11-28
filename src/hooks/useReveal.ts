@@ -12,7 +12,6 @@ const START = "top 85%";
  * The site's scroll animations, matching the hero intro. Inside `scope`:
  * - `.reveal-heading` : its masked lines slide up, one after another
  * - `.reveal`         : fades and rises into place, staggered as a group comes into view
- * - `.reveal-media`   : unveils from the bottom edge
  * Each plays once. With reduced motion nothing is hidden or animated.
  */
 export const useReveal = (scope: RefObject<HTMLElement | null>) =>
@@ -38,15 +37,6 @@ export const useReveal = (scope: RefObject<HTMLElement | null>) =>
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" }),
-        });
-
-        gsap.utils.toArray<HTMLElement>(".reveal-media", root).forEach((media) => {
-          gsap.from(media, {
-            clipPath: "inset(100% 0% 0% 0%)",
-            duration: 1.4,
-            ease: "expo.out",
-            scrollTrigger: { trigger: media, start: START, once: true },
-          });
         });
       });
     },

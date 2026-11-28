@@ -412,15 +412,66 @@ section {
     @apply flex flex-col gap-24 md:gap-32;
   }
 
-  .project-media {
-    @apply block overflow-hidden rounded-2xl border border-line aspect-[16/10] md:aspect-[2/1];
+  /* The project screenshot in a 3D browser window. --scroll-tilt/--scroll-scale come from the
+     scroll animation, --tilt-x/--tilt-y and --glare-x/--glare-y from the cursor (usePointerTilt). */
+  .project-stage {
+    @apply block;
+    perspective: 1600px;
+  }
+
+  .project-window {
+    --scroll-tilt: 0;
+    --scroll-scale: 1;
+    --tilt-x: 0;
+    --tilt-y: 0;
+    --glare-x: 50;
+    --glare-y: 0;
+    @apply relative overflow-hidden rounded-2xl border border-line bg-surface;
+    transform-origin: 50% 100%;
+    transform: rotateX(calc((var(--scroll-tilt) + var(--tilt-x)) * 1deg)) rotateY(calc(var(--tilt-y) * 1deg))
+      scale(var(--scroll-scale));
+    box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 0.45);
 
     img {
-      @apply size-full object-cover object-top transition-transform duration-700 ease-out;
+      @apply block w-full aspect-[16/10] md:aspect-[16/9] object-cover object-top;
+    }
+  }
+
+  .window-bar {
+    @apply flex items-center gap-4 h-9 md:h-11 px-4 border-b border-line bg-surface-raised;
+  }
+
+  .window-dots {
+    @apply flex gap-1.5;
+
+    i {
+      @apply size-2.5 rounded-full bg-[#ff5f57];
     }
 
-    &:hover img {
-      @apply scale-[1.03];
+    i:nth-child(2) {
+      @apply bg-[#febc2e];
+    }
+
+    i:nth-child(3) {
+      @apply bg-[#28c840];
+    }
+  }
+
+  .window-url {
+    @apply caption mx-auto rounded-full bg-page/70 px-4 py-1 normal-case tracking-normal text-fg/60;
+  }
+
+  /* Soft light that follows the cursor; invisible until the window is hovered. */
+  .window-glare {
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(
+      40rem circle at calc(var(--glare-x) * 1%) calc(var(--glare-y) * 1%),
+      rgb(255 255 255 / 0.18),
+      transparent 60%
+    );
+
+    .project-stage:hover & {
+      @apply opacity-100;
     }
   }
 

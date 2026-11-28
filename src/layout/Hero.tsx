@@ -45,11 +45,17 @@ const scrollToWork = () =>
   document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
 
 /** Words stacked vertically and stepped through; the first word is repeated so the loop is seamless. */
+/* Each word takes a syntax colour from the laptop's code editor (theme-aware tokens in index.css):
+   keyword red, function purple, type orange. */
+const WORD_COLORS = ["var(--ed-keyword)", "var(--ed-fn)", "var(--ed-type)"];
+
 const RotatingWord = () => (
   <span className="hero-word">
     <span className="hero-word-track">
       {[...HERO_WORDS, HERO_WORDS[0]].map((word, index) => (
-        <span key={index}>{word}</span>
+        <span key={index} style={{ color: WORD_COLORS[index % HERO_WORDS.length] }}>
+          {word}
+        </span>
       ))}
     </span>
   </span>

@@ -45,6 +45,11 @@
   --ed-type: #ffa657;
   --ed-prop: #79c0ff;
   --ed-comment: #8b949e;
+  --plate: #141518;
+  --cap-top: #25272c;
+  --cap-side: #191a1e;
+  --cap-legend: rgb(214 226 255 / 0.7);
+  --cap-glow: rgb(170 195 255 / 0.28);
 }
 
 :root[data-theme="light"] {
@@ -89,6 +94,11 @@
   --ed-type: #953800;
   --ed-prop: #0550ae;
   --ed-comment: #6e7781;
+  --plate: #d6d9dd;
+  --cap-top: #ffffff;
+  --cap-side: #e2e5e9;
+  --cap-legend: #4b5563;
+  --cap-glow: rgb(15 23 42 / 0.14);
 }
 
 @theme inline {
@@ -151,6 +161,11 @@
 @property --ed-type { syntax: "<color>"; inherits: true; initial-value: #ffa657; }
 @property --ed-prop { syntax: "<color>"; inherits: true; initial-value: #79c0ff; }
 @property --ed-comment { syntax: "<color>"; inherits: true; initial-value: #8b949e; }
+@property --plate { syntax: "<color>"; inherits: true; initial-value: #141518; }
+@property --cap-top { syntax: "<color>"; inherits: true; initial-value: #25272c; }
+@property --cap-side { syntax: "<color>"; inherits: true; initial-value: #191a1e; }
+@property --cap-legend { syntax: "<color>"; inherits: true; initial-value: rgb(214 226 255 / 0.7); }
+@property --cap-glow { syntax: "<color>"; inherits: true; initial-value: rgb(170 195 255 / 0.28); }
 
 :root {
   transition-property:
@@ -193,7 +208,12 @@
     --ed-fn,
     --ed-type,
     --ed-prop,
-    --ed-comment;
+    --ed-comment,
+    --plate,
+    --cap-top,
+    --cap-side,
+    --cap-legend,
+    --cap-glow;
   transition-duration: 500ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -456,22 +476,107 @@ section {
     @apply col-span-2 md:col-span-1 max-w-md text-fg/70 md:text-lg leading-relaxed;
   }
 
-  /* Stack */
-  .tech-grid {
-    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 border-l border-t border-fg/15;
+  /* Stack: 3D keycaps on a tilted plate (TechStack.tsx). --s is a key's width, --h its height. */
+  .keys-stage {
+    @apply flex justify-center;
+    perspective: 1400px;
   }
 
-  .tech-tile {
-    @apply flex flex-col items-center justify-center gap-5 aspect-[5/4] border-r border-b border-fg/15
-      transition-colors duration-300 hover:bg-surface;
+  .keys-plate {
+    --s: clamp(4.5rem, 22vw, 9.5rem);
+    --h: calc(var(--s) * 0.22);
+    --tilt-x: 0;
+    --tilt-y: 0;
+    @apply flex flex-wrap justify-center;
+    /* Five keys, four gaps and the padding: one row on desktop, 3 + 2 on phones. */
+    max-width: calc(var(--s) * 6.2);
+    gap: calc(var(--s) * 0.16);
+    padding: calc(var(--s) * 0.22) calc(var(--s) * 0.22) calc(var(--s) * 0.22 + var(--h));
+    border-radius: calc(var(--s) * 0.2);
+    background: var(--plate);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 calc(var(--s) * 0.3) calc(var(--s) * 0.5) calc(var(--s) * -0.2) rgb(0 0 0 / 0.35);
+    transform-style: preserve-3d;
+    transform: rotateX(calc((40 + var(--tilt-x)) * 1deg)) rotateY(calc(var(--tilt-y) * 1deg));
+
+    /* The plate's front edge, so it reads as a solid slab rather than a sheet. */
+    &::after {
+      @apply content-[''] absolute inset-x-0 top-full origin-top;
+      height: calc(var(--s) * 0.09);
+      border-radius: 0 0 calc(var(--s) * 0.2) calc(var(--s) * 0.2);
+      background: color-mix(in srgb, var(--plate) 80%, black);
+      transform: rotateX(-90deg);
+    }
+  }
+
+  .keycap {
+    @apply relative cursor-default;
+    width: var(--s);
+    height: var(--s);
+    transform-style: preserve-3d;
+
+    /* Light leaking around the key from the backlight (a soft shadow in light mode). */
+    &::before {
+      @apply content-[''] absolute inset-0;
+      border-radius: calc(var(--s) * 0.1);
+      box-shadow: 0 0 calc(var(--s) * 0.14) calc(var(--s) * 0.02) var(--cap-glow);
+    }
+  }
+
+  .keycap-body {
+    @apply absolute inset-0;
+    transform-style: preserve-3d;
+    transition: transform 160ms cubic-bezier(0.3, 0.7, 0.4, 1);
+
+    .keycap:hover &,
+    .keycap:active & {
+      transform: translateZ(calc(var(--h) * -0.45));
+    }
+  }
+
+  /* Faces: the top sits --h above the plate; the sides hang from its edges down to the plate. */
+  .keycap-top {
+    @apply absolute inset-0 grid place-items-center;
+    border-radius: calc(var(--s) * 0.08);
+    background: var(--cap-top);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      inset 0 calc(var(--s) * -0.04) calc(var(--s) * 0.08) rgb(0 0 0 / 0.12);
+    transform: translateZ(var(--h));
 
     img {
-      @apply size-12 md:size-16 object-contain;
+      @apply w-[44%] object-contain;
     }
+  }
 
-    span {
-      @apply caption text-fg/70;
-    }
+  .keycap-front {
+    @apply absolute inset-x-0 top-full flex items-center justify-center uppercase font-semibold;
+    height: var(--h);
+    border-radius: 0 0 calc(var(--s) * 0.06) calc(var(--s) * 0.06);
+    background: var(--cap-side);
+    color: var(--cap-legend);
+    font-size: clamp(8px, calc(var(--s) * 0.075), 11px);
+    letter-spacing: 0.14em;
+    transform-origin: top;
+    transform: translateZ(var(--h)) rotateX(-90deg);
+  }
+
+  .keycap-side {
+    @apply absolute top-0;
+    width: var(--h);
+    height: 100%;
+    background: color-mix(in srgb, var(--cap-side) 85%, black);
+  }
+
+  .keycap-left {
+    @apply left-0 origin-left;
+    transform: translateZ(var(--h)) rotateY(90deg);
+  }
+
+  .keycap-right {
+    @apply right-0 origin-right;
+    transform: translateZ(var(--h)) rotateY(-90deg);
   }
 
   /* Contact */

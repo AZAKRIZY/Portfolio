@@ -50,6 +50,10 @@
   --cap-side: #191a1e;
   --cap-legend: rgb(214 226 255 / 0.7);
   --cap-glow: rgb(170 195 255 / 0.28);
+  --clay-top: #2c2e34;
+  --clay-front: #1e2024;
+  --clay-side: #151619;
+  --clay-edge: rgb(255 255 255 / 0.07);
 }
 
 :root[data-theme="light"] {
@@ -99,6 +103,10 @@
   --cap-side: #e2e5e9;
   --cap-legend: #4b5563;
   --cap-glow: rgb(15 23 42 / 0.14);
+  --clay-top: #ffffff;
+  --clay-front: #e4e6ea;
+  --clay-side: #cdd1d6;
+  --clay-edge: rgb(15 23 42 / 0.07);
 }
 
 @theme inline {
@@ -166,6 +174,10 @@
 @property --cap-side { syntax: "<color>"; inherits: true; initial-value: #191a1e; }
 @property --cap-legend { syntax: "<color>"; inherits: true; initial-value: rgb(214 226 255 / 0.7); }
 @property --cap-glow { syntax: "<color>"; inherits: true; initial-value: rgb(170 195 255 / 0.28); }
+@property --clay-top { syntax: "<color>"; inherits: true; initial-value: #2c2e34; }
+@property --clay-front { syntax: "<color>"; inherits: true; initial-value: #1e2024; }
+@property --clay-side { syntax: "<color>"; inherits: true; initial-value: #151619; }
+@property --clay-edge { syntax: "<color>"; inherits: true; initial-value: rgb(255 255 255 / 0.07); }
 
 :root {
   transition-property:
@@ -213,7 +225,11 @@
     --cap-top,
     --cap-side,
     --cap-legend,
-    --cap-glow;
+    --cap-glow,
+    --clay-top,
+    --clay-front,
+    --clay-side,
+    --clay-edge;
   transition-duration: 500ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -522,7 +538,18 @@ section {
     transform: rotateX(calc((56 + var(--tilt-x)) * 1deg)) rotateZ(calc((-36 + var(--tilt-y)) * 1deg));
   }
 
-  /* Step i sits i blocks back and i + 1 rises high; the active one lifts and inverts. */
+  /* Contact shadow on the floor, so the staircase sits on something. */
+  .stairs-shadow {
+    @apply absolute pointer-events-none;
+    inset: calc(var(--d) * 0.1) calc(var(--w) * -0.04) calc(var(--d) * -0.25);
+    border-radius: calc(var(--w) * 0.08);
+    background: rgb(0 0 0 / 0.28);
+    filter: blur(calc(var(--w) * 0.08));
+    transform: translateZ(-1px);
+  }
+
+  /* Step i sits i blocks back and rises i + 1 steps. One clay-like material lit from the
+     front-left: top lightest, front a step darker, side darkest, with hairline edges. */
   .stair {
     --bh: calc((var(--i) + 1) * var(--h));
     @apply absolute left-0;
@@ -532,50 +559,59 @@ section {
     transform-style: preserve-3d;
   }
 
+  /* The active step lifts just enough to read as selected, never over its neighbours. */
   .stair-body {
     @apply absolute inset-0;
     transform-style: preserve-3d;
     transition: transform 500ms cubic-bezier(0.3, 0.7, 0.3, 1);
 
     .is-active & {
-      transform: translateZ(calc(var(--h) * 0.55));
+      transform: translateZ(calc(var(--h) * 0.18));
     }
   }
 
   .stair-face {
     @apply absolute transition-colors duration-500;
+    box-shadow: inset 0 0 0 1px var(--clay-edge);
   }
 
+  /* The step number, small and set into the tread's front corner. */
   .stair-top {
-    @apply inset-0 flex items-center justify-end font-medium tracking-tight;
-    padding-right: calc(var(--w) * 0.08);
-    font-size: calc(var(--d) * 0.6);
-    border-radius: calc(var(--w) * 0.03);
-    background: var(--cap-top);
-    color: color-mix(in srgb, var(--fg) 25%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    @apply inset-0 flex items-end font-medium;
+    padding: calc(var(--d) * 0.14) calc(var(--w) * 0.06);
+    font-size: calc(var(--d) * 0.2);
+    letter-spacing: 0.04em;
+    border-radius: calc(var(--w) * 0.012);
+    background: var(--clay-top);
+    color: color-mix(in srgb, var(--fg) 35%, transparent);
     transform: translateZ(var(--bh));
 
     .is-active & {
-      background: var(--fg);
-      color: var(--page);
+      color: var(--fg);
+      box-shadow:
+        inset 0 0 0 1px var(--clay-edge),
+        inset 0 -2px 0 var(--fg);
     }
   }
 
   .stair-front {
-    @apply caption inset-x-0 top-full flex items-start justify-start overflow-hidden;
+    @apply caption inset-x-0 top-full flex items-start overflow-hidden;
     height: var(--bh);
-    padding: calc(var(--h) * 0.3) calc(var(--w) * 0.08);
-    background: var(--cap-side);
-    color: var(--cap-legend);
+    padding: calc(var(--h) * 0.28) calc(var(--w) * 0.06);
+    background: var(--clay-front);
+    color: color-mix(in srgb, var(--fg) 45%, transparent);
     transform-origin: top;
     transform: translateZ(var(--bh)) rotateX(-90deg);
+
+    .is-active & {
+      color: var(--fg);
+    }
   }
 
   .stair-side {
     @apply right-0 top-0 h-full origin-right;
     width: var(--bh);
-    background: color-mix(in srgb, var(--cap-side) 80%, black);
+    background: var(--clay-side);
     transform: translateZ(var(--bh)) rotateY(-90deg);
   }
 

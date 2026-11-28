@@ -15,11 +15,12 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 /**
  * The process as a 3D staircase: one block per step, each a step higher than the last
- * (see .stair in index.css). The block for the step being read lifts and lights up.
+ * (see .stair in index.css). The block for the step being read is marked as active.
  */
 const Staircase = () => (
   <div className="stairs-stage" aria-hidden="true">
     <div className="stairs" style={{ "--count": PROCESS_STEPS.length } as CSSProperties}>
+      <span className="stairs-shadow" />
       {PROCESS_STEPS.map(({ title }, index) => (
         <div key={title} className="stair" style={{ "--i": index } as CSSProperties}>
           <div className="stair-body">

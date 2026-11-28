@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { useTheme } from "../hooks/useTheme";
 
 const SunIcon = () => (
@@ -18,15 +17,11 @@ const ThemeToggle = () => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
-  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-  };
 
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="theme-toggle"
     >

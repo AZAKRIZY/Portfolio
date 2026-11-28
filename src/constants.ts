@@ -37,6 +37,29 @@ export const NAV_LINKS: NavLink[] = [
 
 export const HERO_WORDS = ["Concepts", "Ideas", "Design"];
 
+/* Typed out on the hero laptop's editor, which scrolls to follow the cursor.
+   Keep lines under ~46 characters so they fit the phone-sized editor. */
+export const HERO_CODE = `// luca.ts
+import { Developer } from "@madagascar/devs";
+
+const luca = new Developer({
+  name: "Luca",
+  role: "Full-stack developer",
+  basedIn: "Madagascar",
+  stack: [
+    "Next.js", "NestJS", "Go",
+    "TypeScript", "Docker",
+  ],
+});
+
+// Shipped: an SMS API for Madagascar
+luca.ship("https://mmsduck.com");
+
+export const yourIdea = await luca.build({
+  from: "concept",
+  to: "production",
+});`;
+
 export const STATS: Stat[] = [
   { value: 2, label: "years of experience" },
   { value: 3, label: "completed projects" },

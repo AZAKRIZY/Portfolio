@@ -1,3 +1,4 @@
+import AnimatedCounter from "./components/AnimatedCounter";
 import Navbar from "./components/Navbar";
 import Contact from "./layout/Contact";
 import FeatureCards from "./layout/FeatureCards";
@@ -10,6 +11,7 @@ const App = () => (
   <>
     <Navbar />
     <Hero />
+    <AnimatedCounter />
     <Showcase />
     <FeatureCards />
     <TechStack />

@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { STATS, type Stat } from "../constants";
 import { useInView } from "../hooks/useInView";
+import { prefersReducedMotion } from "../utils/motion";
 import FlipDigit from "./FlipDigit";
 
 const MIN_DIGITS = 2;
 const STEP_MS = 650; // longer than one full flip (see .flap-fold / .flap-settle)
 const START_DELAY_MS = 300;
 const STAGGER_MS = 200;
-
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Counts from 0 up to `target`, one step at a time, once `start` is true. */
 const useStepCounter = (target: number, start: boolean, delayMs: number) => {

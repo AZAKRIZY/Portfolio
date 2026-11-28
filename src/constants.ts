@@ -33,6 +33,7 @@ export const NAV_LINKS: NavLink[] = [
   { name: "Work", href: "#work" },
   { name: "Skills", href: "#skills" },
   { name: "Technology", href: "#technology" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export const HERO_WORDS = ["Concepts", "Ideas", "Design"];

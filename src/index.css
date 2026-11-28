@@ -261,78 +261,96 @@ section {
     @apply bg-surface-strong py-1.5 px-4 rounded-full w-fit text-xs md:text-sm text-nowrap;
   }
 
+  /* Floating navbar: a glass pill of links split around a centred logo badge, with a round
+     pill at each end (theme toggle, local time). Phones keep the toggle, logo and a mail button.
+     Only padding transitions here; opacity and transform belong to the hero intro (GSAP). */
   .navbar {
-    /* Only the scroll-driven properties transition; opacity and transform belong to the hero intro (GSAP). */
-    @apply fixed w-full left-1/2 py-4 px-5 md:px-10 -translate-x-1/2 z-[100]
-      transition-[top,background-color,backdrop-filter] duration-300 ease-in-out;
+    @apply fixed inset-x-0 top-0 z-[100] grid grid-cols-[1fr_auto_1fr] items-center gap-3
+      px-5 md:px-10 pt-4 md:pt-6 transition-[padding] duration-300 ease-in-out;
 
-    &.scrolled {
-      @apply top-0 bg-page/85 backdrop-blur-md;
+    &.is-scrolled {
+      @apply pt-3;
     }
+  }
 
-    &.not-scrolled {
-      @apply md:top-6 top-0 bg-transparent;
+  .navbar-start {
+    @apply justify-self-start;
+  }
+
+  .navbar-end {
+    @apply justify-self-end flex items-center;
+  }
+
+  /* Shared glass look for the bar and the end pills. */
+  .navbar-bar,
+  .navbar-pill,
+  .theme-toggle {
+    @apply border border-line/70 bg-surface/55 backdrop-blur-md transition-colors duration-300;
+
+    .is-scrolled & {
+      @apply bg-surface/85;
     }
+  }
 
-    .inner {
-      @apply w-full flex items-center justify-between gap-4;
-    }
+  .navbar-bar {
+    @apply flex items-center justify-center rounded-full border-transparent bg-transparent backdrop-blur-none
+      lg:h-11 lg:gap-8 lg:px-7 lg:border-line/70 lg:bg-surface/55 lg:backdrop-blur-md;
+  }
 
-    .logo {
-      @apply text-fg-muted text-sm sm:text-base md:text-xl font-semibold whitespace-nowrap transition-transform duration-300 hover:scale-105;
-    }
+  .navbar-links {
+    @apply hidden lg:flex items-center gap-7;
 
-    nav.desktop {
-      @apply hidden lg:flex items-center;
+    a {
+      @apply relative text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/75
+        transition-colors duration-300 hover:text-fg;
 
-      ul {
-        @apply flex space-x-8;
-
-        li {
-          @apply text-fg-muted relative;
-
-          span {
-            @apply transition-colors duration-300 hover:text-fg;
-          }
-
-          .underline {
-            @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-fg transition-all duration-300 group-hover:w-full;
-          }
-        }
+      &::after {
+        @apply content-[''] absolute -bottom-1 left-0 h-px w-0 bg-fg transition-all duration-300;
       }
-    }
 
-    .actions {
-      @apply flex items-center gap-2 md:gap-3;
-    }
-
-    /* Icon-only below `sm` so name, theme toggle and contact fit on small phones. */
-    .contact-btn {
-      @apply flex;
-
-      .inner {
-        @apply flex items-center justify-center size-9 sm:size-auto sm:px-4 sm:py-1.5 rounded-lg bg-fg text-page
-          text-sm md:text-base whitespace-nowrap transition-colors duration-300
-          group-hover:bg-surface-strong group-hover:text-fg;
-
-        svg {
-          @apply size-[18px] sm:hidden;
-        }
-
-        .label {
-          @apply hidden sm:inline;
-        }
+      &:hover::after {
+        @apply w-full;
       }
     }
   }
 
+  /* Overhangs the bar, like a badge pinned to it. */
+  .navbar-logo {
+    @apply grid place-items-center size-12 md:size-14 -my-2 rounded-full bg-fg text-page
+      text-sm md:text-base font-bold tracking-tight shadow-lg transition-transform duration-300 hover:scale-105;
+  }
+
+  .navbar-pill {
+    @apply flex items-center gap-2 h-10 md:h-11 rounded-full px-4 text-fg;
+
+    svg {
+      @apply size-4 shrink-0;
+    }
+  }
+
+  .navbar-time {
+    @apply hidden lg:flex text-[11px] font-semibold uppercase tracking-[0.14em];
+
+    span {
+      @apply text-fg/75;
+    }
+
+    time {
+      @apply tabular-nums;
+    }
+  }
+
+  .navbar-mail {
+    @apply lg:hidden size-10 md:size-11 justify-center px-0 hover:bg-surface-raised;
+  }
+
   .theme-toggle {
-    @apply relative size-9 md:size-10 shrink-0 rounded-full border border-line bg-surface text-fg
-      flex items-center justify-center cursor-pointer transition-colors duration-300
+    @apply relative size-10 md:size-11 shrink-0 rounded-full text-fg
+      flex items-center justify-center cursor-pointer
       hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg;
 
     .theme-toggle-icon {
-      @apply absolute size-[18px] md:size-5 transition-all duration-500 ease-in-out;
+      @apply absolute size-[18px] transition-all duration-500 ease-in-out;
 
       &.is-visible {
         @apply opacity-100 rotate-0 scale-100;

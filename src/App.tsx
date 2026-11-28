@@ -1,7 +1,7 @@
 import AnimatedCounter from "./components/AnimatedCounter";
 import Navbar from "./components/Navbar";
 import Contact from "./layout/Contact";
-import FeatureCards from "./layout/FeatureCards";
+import Approach from "./layout/Approach";
 import Footer from "./layout/Footer";
 import Hero from "./layout/Hero";
 import Showcase from "./layout/Showcase";
@@ -13,7 +13,7 @@ const App = () => (
     <Hero />
     <AnimatedCounter />
     <Showcase />
-    <FeatureCards />
+    <Approach />
     <TechStack />
     <Contact />
     <Footer />

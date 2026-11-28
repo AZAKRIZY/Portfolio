@@ -300,9 +300,6 @@ section {
       @apply text-fg/75;
     }
 
-    time {
-      @apply tabular-nums;
-    }
   }
 
   .navbar-time {
@@ -365,9 +362,10 @@ section {
   }
 
   /* Same voice as the hero headline, one size down; the second line sits on the right. */
+  /* The tight tracking also narrows word gaps, so they are widened back ("I WORK", not "IWORK"). */
   .section-title {
     @apply mt-8 md:mt-12 flex flex-col font-medium uppercase leading-[0.92] tracking-[-0.035em]
-      text-[clamp(2.75rem,10vw,8rem)];
+      [word-spacing:0.12em] text-[clamp(2.75rem,10vw,8rem)];
   }
 
   .section-title-end {
@@ -410,13 +408,12 @@ section {
     @apply mt-6 md:mt-10 grid gap-4 md:grid-cols-[4rem_1fr_1fr] md:gap-8 items-start;
   }
 
-  .project-index,
-  .ability-index {
+  .project-index {
     @apply caption text-fg/50 md:pt-2;
   }
 
   .project-title,
-  .ability-title {
+  .step-title {
     @apply text-2xl md:text-4xl font-medium tracking-tight leading-tight;
   }
 
@@ -428,17 +425,35 @@ section {
     }
   }
 
-  /* Approach */
-  .ability-list {
+  /* Approach: numbered steps. A faint rule sits above each one; .step-progress fills it on scroll. */
+  .steps {
     @apply border-b border-fg/15;
   }
 
-  .ability {
-    @apply grid gap-3 border-t border-fg/15 py-8 md:py-12 md:grid-cols-[4rem_1fr_1fr] md:gap-8 md:items-start;
+  .step {
+    @apply relative grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 border-t border-fg/15 py-8
+      md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10 md:py-14 md:items-start;
   }
 
-  .ability-text {
-    @apply text-fg/70 md:text-lg leading-relaxed max-w-md;
+  .step-progress {
+    @apply absolute -top-px left-0 h-px w-full origin-left bg-fg;
+  }
+
+  /* Large, faint numerals give the list its rhythm without competing with the titles. */
+  .step-number {
+    @apply text-5xl md:text-8xl font-medium leading-none tracking-tight text-fg/15;
+  }
+
+  .step-heading {
+    @apply flex flex-col gap-3;
+  }
+
+  .step-outcome {
+    @apply caption flex gap-2 text-fg/60;
+  }
+
+  .step-text {
+    @apply col-span-2 md:col-span-1 max-w-md text-fg/70 md:text-lg leading-relaxed;
   }
 
   /* Stack */

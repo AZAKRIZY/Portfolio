@@ -17,7 +17,7 @@ export type Project = {
   url: string;
 };
 
-export type Ability = { title: string; description: string };
+export type ProcessStep = { title: string; outcome: string; description: string };
 
 export type Technology = { name: string; icon: string };
 
@@ -71,20 +71,30 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const ABILITIES: Ability[] = [
+/* How a project runs, in order. `outcome` is what the client has at the end of the step. */
+export const PROCESS_STEPS: ProcessStep[] = [
   {
-    title: "Ambitious and determined",
+    title: "Understand",
+    outcome: "Scope, goals and a written plan",
     description:
-      "Ready for all available challenges and not afraid to learn new things",
+      "A short call to pin down the problem, the users and the constraints before any code is written.",
   },
   {
-    title: "Punctual",
-    description: "Always finish on time and never late",
+    title: "Design & build",
+    outcome: "Working increments you can try",
+    description:
+      "Next.js on the front end, NestJS or Go behind it, typed end to end with TypeScript.",
   },
   {
-    title: "Good communication",
+    title: "Ship",
+    outcome: "Deployed and documented",
     description:
-      "Will always keep communicative to help achieve the desired result without any misunderstandings",
+      "Dockerised releases to your server, with a handover your team can maintain.",
+  },
+  {
+    title: "Support",
+    outcome: "Fixes and next steps",
+    description: "I stay reachable after launch, on Madagascar time (UTC+3).",
   },
 ];
 

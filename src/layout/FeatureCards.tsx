@@ -1,21 +1,27 @@
+import { useRef } from "react";
+import SectionHeader from "../components/SectionHeader";
 import { ABILITIES } from "../constants";
+import { useReveal } from "../hooks/useReveal";
 
-const FeatureCards = () => (
-  <div id="skills" className="w-full padding-x-lg">
-    <div className="page-container grid-3-cols">
-      {ABILITIES.map(({ icon, title, description }) => (
-        <div key={title} className="card-border rounded-xl p-6 flex flex-col gap-3">
-          <div className="size-10 flex items-center justify-center">
-            <img src={icon} alt="" />
-          </div>
-          <div>
-            <h3 className="text-fg text-lg md:text-xl font-semibold mb-1">{title}</h3>
-            <p className="text-fg-muted text-sm md:text-base leading-relaxed">{description}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-);
+/** How I work: a numbered list with hairline dividers. */
+const FeatureCards = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  useReveal(sectionRef);
+
+  return (
+    <section id="skills" ref={sectionRef} className="section">
+      <SectionHeader index="02" label="Approach" title={["How I", "Work"]} />
+      <ol className="ability-list">
+        {ABILITIES.map(({ title, description }, index) => (
+          <li key={title} className="ability reveal">
+            <span className="ability-index">{String(index + 1).padStart(2, "0")}</span>
+            <h3 className="ability-title">{title}</h3>
+            <p className="ability-text">{description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+};
 
 export default FeatureCards;

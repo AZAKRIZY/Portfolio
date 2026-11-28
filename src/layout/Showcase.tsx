@@ -1,89 +1,42 @@
-import { useRef, type ReactNode } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
+import SectionHeader from "../components/SectionHeader";
 import { PROJECTS, type Project } from "../constants";
+import { useReveal } from "../hooks/useReveal";
 
-gsap.registerPlugin(ScrollTrigger);
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+  const { title, description, image, imageAlt, url } = project;
+  const host = new URL(url).hostname;
 
-const SCROLL_START = "top bottom-=100";
-const CARD_STAGGER_SECONDS = 0.3;
-
-type ExternalLinkProps = { href: string; className?: string; children: ReactNode };
-
-const ExternalLink = ({ href, className, children }: ExternalLinkProps) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-    {children}
-  </a>
-);
-
-const ProjectCard = ({ title, description, image, imageAlt, url }: Project) => (
-  <div className="first-project-wrapper project-card">
-    <ExternalLink href={url}>
-      <div className="image-wrapper">
+  return (
+    <article className="project">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="project-media reveal-media">
         <img src={image} alt={imageAlt} loading="lazy" />
+      </a>
+      <div className="project-info">
+        <span className="project-index reveal">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="project-title reveal">{title}</h3>
+        <div className="project-body">
+          <p className="reveal">{description}</p>
+          <a href={url} target="_blank" rel="noopener noreferrer" className="pill-link reveal">
+            Visit {host} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-    </ExternalLink>
-    <div className="text-content">
-      <h2>{title}</h2>
-      <p className="text-fg-muted text-base md:text-lg leading-relaxed max-w-3xl">
-        {description}{" "}
-        <ExternalLink href={url} className="project-link">
-          {new URL(url).hostname} ↗
-        </ExternalLink>
-      </p>
-    </div>
-  </div>
-);
+    </article>
+  );
+};
 
 const Showcase = () => {
   const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        sectionRef.current,
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 1.5,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: SCROLL_START,
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      gsap.utils.toArray<HTMLElement>(".project-card").forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1,
-            delay: CARD_STAGGER_SECONDS * (index + 1),
-            scrollTrigger: {
-              trigger: card,
-              start: SCROLL_START,
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef);
 
   return (
-    <section id="work" ref={sectionRef} className="app-showcase">
-      <div className="w-full">
-        <div className="showcaselayout">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.url} {...project} />
-          ))}
-        </div>
+    <section id="work" ref={sectionRef} className="section">
+      <SectionHeader index="01" label="Selected work" title={["Selected", "Work"]} />
+      <div className="projects">
+        {PROJECTS.map((project, index) => (
+          <ProjectCard key={project.url} project={project} index={index} />
+        ))}
       </div>
     </section>
   );

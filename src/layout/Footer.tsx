@@ -2,30 +2,19 @@ import { SOCIAL_LINKS } from "../constants";
 
 const Footer = () => (
   <footer className="footer">
-    <div className="footer-container">
-      <div className="flex flex-col items-center">
-        <a href="/">Visit my blog</a>
-      </div>
-      <div className="socials">
-        {SOCIAL_LINKS.map(({ name, icon, url }) => (
-          <a
-            key={name}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={name}
-            className="icon"
-          >
-            <img src={icon} alt="" className="invert-on-light" />
+    <p>© {new Date().getFullYear()} Andriantsitohaina H. Luca</p>
+    <ul className="footer-socials">
+      {SOCIAL_LINKS.map(({ name, url }) => (
+        <li key={name}>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {name}
           </a>
-        ))}
-      </div>
-      <div className="flex flex-col justify-center">
-        <p className="text-center md:text-end">
-          ©{new Date().getFullYear()} Luca | All rights reserved
-        </p>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
+    <a href="#hero" className="footer-top">
+      Back to top <span aria-hidden="true">↑</span>
+    </a>
   </footer>
 );
 

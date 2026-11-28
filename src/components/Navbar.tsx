@@ -53,8 +53,8 @@ const Navbar = () => {
       </nav>
 
       <div className="navbar-end">
-        <LocalTime className="navbar-pill navbar-time" />
-        <a href="#contact" className="navbar-pill navbar-mail" aria-label="Contact me">
+        <LocalTime className="glass-pill time-pill navbar-time" />
+        <a href="#contact" className="glass-pill navbar-mail" aria-label="Contact me">
           <MailIcon />
         </a>
       </div>

@@ -204,12 +204,6 @@
   }
 }
 
-/* Dark artwork flipped for the light theme; hue-rotate keeps the original hues
-   (purple glow) instead of their inverted complements. The 3D globe is re-tinted in Earth.tsx. */
-[data-theme="light"] .invert-on-light {
-  filter: invert(1) hue-rotate(180deg);
-}
-
 /* ---------- Base ---------- */
 html,
 body {
@@ -225,42 +219,13 @@ section {
   width: 100dvw;
 }
 
-@layer utilities {
-  .flex-center {
-    @apply flex justify-center items-center;
-  }
-}
-
-@utility page-container {
-  @apply w-full max-w-6xl mx-auto;
+/* The small uppercase label used across the site (navbar, hero, section captions, buttons). */
+@utility caption {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em];
 }
 
 /* ---------- Components ---------- */
 @layer components {
-  .padding-x {
-    @apply px-5 md:px-10;
-  }
-
-  .padding-x-lg {
-    @apply px-5 md:px-20;
-  }
-
-  .section-padding {
-    @apply px-5 md:px-10 md:mt-28 mt-16;
-  }
-
-  .grid-2-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
-  }
-
-  .grid-3-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6;
-  }
-
-  .hero-badge {
-    @apply bg-surface-strong py-1.5 px-4 rounded-full w-fit text-xs md:text-sm text-nowrap;
-  }
-
   /* Floating navbar: a glass pill of links split around a centred logo badge, with a round
      pill at each end (theme toggle, local time). Phones keep the toggle, logo and a mail button.
      Only padding transitions here; opacity and transform belong to the hero intro (GSAP). */
@@ -283,7 +248,7 @@ section {
 
   /* Shared glass look for the bar and the end pills. */
   .navbar-bar,
-  .navbar-pill,
+  .glass-pill,
   .theme-toggle {
     @apply border border-line/70 bg-surface/55 backdrop-blur-md transition-colors duration-300;
 
@@ -301,7 +266,7 @@ section {
     @apply hidden lg:flex items-center gap-7;
 
     a {
-      @apply relative text-[11px] font-semibold uppercase tracking-[0.14em] text-fg/75
+      @apply caption relative text-fg/75
         transition-colors duration-300 hover:text-fg;
 
       &::after {
@@ -320,7 +285,7 @@ section {
       text-sm md:text-base font-bold tracking-tight shadow-lg transition-transform duration-300 hover:scale-105;
   }
 
-  .navbar-pill {
+  .glass-pill {
     @apply flex items-center gap-2 h-10 md:h-11 rounded-full px-4 text-fg;
 
     svg {
@@ -328,8 +293,8 @@ section {
     }
   }
 
-  .navbar-time {
-    @apply hidden lg:flex text-[11px] font-semibold uppercase tracking-[0.14em];
+  .time-pill {
+    @apply caption w-fit;
 
     span {
       @apply text-fg/75;
@@ -338,6 +303,10 @@ section {
     time {
       @apply tabular-nums;
     }
+  }
+
+  .navbar-time {
+    @apply hidden lg:flex;
   }
 
   .navbar-mail {
@@ -363,11 +332,11 @@ section {
   }
 
   .counter-section {
-    @apply px-5 md:px-20 mt-16 md:mt-24;
+    @apply px-5 md:px-10 pt-20 md:pt-28;
   }
 
   .counter-panel {
-    @apply page-container grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line;
+    @apply grid grid-cols-2 border-y border-fg/15 divide-x divide-fg/15;
   }
 
   .stat {
@@ -375,130 +344,190 @@ section {
   }
 
   .stat-label {
-    @apply text-fg-muted text-sm md:text-base;
+    @apply caption text-fg/60;
   }
 
   .flap-board {
     @apply flex gap-2 md:gap-2.5;
   }
 
-  .app-showcase {
-    @apply w-full mt-10 px-5 md:px-20 py-10 md:py-16 flex items-center justify-center;
-
-    .showcaselayout {
-      @apply page-container flex flex-col gap-10 justify-between;
-    }
-
-    .first-project-wrapper {
-      @apply h-full flex flex-col justify-between;
-
-      .image-wrapper {
-        @apply relative aspect-video overflow-hidden rounded-xl border border-line;
-
-        img {
-          @apply w-full h-full object-cover object-top;
-        }
-      }
-
-      .text-content {
-        @apply space-y-3 mt-5;
-
-        h2 {
-          @apply text-xl md:text-2xl lg:text-3xl font-bold;
-        }
-
-        .project-link {
-          @apply text-fg font-semibold underline underline-offset-4 hover:text-fg-muted transition-colors duration-300;
-        }
-      }
-    }
+  /* ---------- Sections: one editorial layout for everything below the hero ---------- */
+  .section {
+    @apply px-5 md:px-10 py-20 md:py-32;
   }
 
-  .cta-wrapper {
-    @apply relative z-20 cursor-pointer;
+  .section-header {
+    @apply mb-12 md:mb-20;
   }
 
-  .cta-button {
-    @apply px-4 py-3 rounded-lg bg-surface-strong flex justify-center items-center relative cursor-pointer overflow-hidden;
-
-    .bg-circle {
-      @apply absolute -right-10 origin-center top-1/2 -translate-y-1/2
-        w-[120%] h-[120%] group-hover:size-10 group-hover:right-10
-        rounded-full bg-accent transition-all duration-500;
-    }
-
-    .text {
-      @apply uppercase text-sm md:text-base text-on-accent transition-all duration-500
-        group-hover:text-fg group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5;
-    }
-
-    .arrow-wrapper {
-      @apply group-hover:bg-accent text-on-accent size-10 rounded-full absolute right-10 top-1/2
-        -translate-y-1/2 flex justify-center items-center overflow-hidden;
-
-      svg {
-        @apply size-5 xl:-translate-y-32 translate-y-0 animate-bounce group-hover:translate-y-0 transition-all duration-500;
-      }
-    }
+  .section-meta {
+    @apply caption flex justify-between border-t border-fg/15 pt-4 text-fg/60;
   }
 
-  .card-border {
-    @apply border border-line bg-surface;
+  /* Same voice as the hero headline, one size down; the second line sits on the right. */
+  .section-title {
+    @apply mt-8 md:mt-12 flex flex-col font-medium uppercase leading-[0.92] tracking-[-0.035em]
+      text-[clamp(2.75rem,10vw,8rem)];
   }
 
-  .tech-card-content {
-    @apply flex flex-col justify-center items-center gap-4 py-8 px-4;
-
-    & p {
-      @apply text-sm md:text-base font-semibold text-fg-muted text-center;
-    }
+  .section-title-end {
+    @apply self-end text-right;
   }
 
-  .tech-grid {
-    @apply grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6 mt-12;
+  .section-intro {
+    @apply mt-8 md:mt-10 max-w-md text-fg/70 md:text-lg leading-relaxed;
   }
 
-  .tech-icon-wrapper {
-    @apply flex justify-center items-center size-16 md:size-20;
+  /* Buttons and links share the navbar's pill shape. */
+  .pill-link {
+    @apply caption inline-flex items-center gap-2 h-11 px-5 rounded-full border border-line bg-surface/55
+      text-fg transition-colors duration-300 hover:bg-fg hover:text-page;
+  }
+
+  .pill-button {
+    @apply caption inline-flex items-center gap-2 h-12 px-6 rounded-full bg-fg text-page cursor-pointer
+      transition-opacity duration-300 hover:opacity-85 disabled:opacity-50 disabled:cursor-wait;
+  }
+
+  /* Work */
+  .projects {
+    @apply flex flex-col gap-24 md:gap-32;
+  }
+
+  .project-media {
+    @apply block overflow-hidden rounded-2xl border border-line aspect-[16/10] md:aspect-[2/1];
 
     img {
-      @apply max-w-full max-h-full object-contain;
+      @apply size-full object-cover object-top transition-transform duration-700 ease-out;
+    }
+
+    &:hover img {
+      @apply scale-[1.03];
     }
   }
 
-  form {
+  .project-info {
+    @apply mt-6 md:mt-10 grid gap-4 md:grid-cols-[4rem_1fr_1fr] md:gap-8 items-start;
+  }
+
+  .project-index,
+  .ability-index {
+    @apply caption text-fg/50 md:pt-2;
+  }
+
+  .project-title,
+  .ability-title {
+    @apply text-2xl md:text-4xl font-medium tracking-tight leading-tight;
+  }
+
+  .project-body {
+    @apply flex flex-col items-start gap-6;
+
+    p {
+      @apply text-fg/70 md:text-lg leading-relaxed;
+    }
+  }
+
+  /* Approach */
+  .ability-list {
+    @apply border-b border-fg/15;
+  }
+
+  .ability {
+    @apply grid gap-3 border-t border-fg/15 py-8 md:py-12 md:grid-cols-[4rem_1fr_1fr] md:gap-8 md:items-start;
+  }
+
+  .ability-text {
+    @apply text-fg/70 md:text-lg leading-relaxed max-w-md;
+  }
+
+  /* Stack */
+  .tech-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 border-l border-t border-fg/15;
+  }
+
+  .tech-tile {
+    @apply flex flex-col items-center justify-center gap-5 aspect-[5/4] border-r border-b border-fg/15
+      transition-colors duration-300 hover:bg-surface;
+
+    img {
+      @apply size-12 md:size-16 object-contain;
+    }
+
+    span {
+      @apply caption text-fg/70;
+    }
+  }
+
+  /* Contact */
+  .contact-layout {
+    @apply grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20;
+  }
+
+  .contact-aside {
+    @apply flex flex-col items-start gap-8;
+  }
+
+  .contact-lead {
+    @apply max-w-sm text-fg/70 md:text-lg leading-relaxed;
+  }
+
+  .contact-socials {
+    @apply flex flex-col gap-3;
+
+    a {
+      @apply caption text-fg/70 transition-colors duration-300 hover:text-fg;
+    }
+  }
+
+  .contact-form {
+    @apply flex flex-col gap-10;
+  }
+
+  .field {
     label {
-      @apply block text-fg-muted text-sm mb-2;
+      @apply caption block mb-3 text-fg/60;
     }
 
     input,
     textarea {
-      @apply w-full px-4 py-3 text-sm md:text-base text-fg placeholder:text-field-placeholder bg-field rounded-md;
+      @apply w-full resize-none rounded-none border-0 border-b border-fg/20 bg-transparent pb-3 text-lg md:text-xl
+        text-fg outline-none placeholder:text-fg/30 transition-colors duration-300 focus:border-fg;
     }
   }
 
+  .contact-submit {
+    @apply flex flex-wrap items-center gap-5;
+  }
+
+  .form-status {
+    @apply text-sm;
+
+    &.is-success {
+      @apply text-emerald-500;
+    }
+
+    &.is-error {
+      @apply text-red-500;
+    }
+  }
+
+  /* Footer */
   .footer {
-    @apply my-10 md:mt-20 mt-10 text-fg-muted text-sm md:text-base px-5 md:px-20 flex items-center justify-center;
+    @apply caption mx-5 md:mx-10 grid gap-6 border-t border-fg/15 py-8 text-fg/60 md:grid-cols-3 md:items-center;
+  }
 
-    .footer-container {
-      @apply page-container grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0;
-    }
+  .footer-socials {
+    @apply flex gap-6 md:justify-center;
+  }
 
-    p {
-      @apply text-center md:text-start;
-    }
+  .footer-socials a,
+  .footer-top {
+    @apply transition-colors duration-300 hover:text-fg;
+  }
 
-    .socials {
-      @apply flex items-center justify-center gap-5;
-
-      .icon {
-        @apply border border-line bg-surface flex justify-center items-center rounded-xl size-10 md:size-12 cursor-pointer transition-all duration-500 hover:bg-surface-raised;
-      }
-
-      img {
-        @apply inline-block;
-      }
-    }
+  .footer-top {
+    @apply md:justify-self-end;
   }
 }
 
@@ -1000,9 +1029,9 @@ section {
   text-transform: uppercase;
 }
 
-/* Each line is masked so its text can slide up into place. The padding gives
-   glyphs room inside the mask; the negative margin keeps the tight leading. */
-.hero-line {
+/* Each line is masked so its text can slide up into place (hero and section titles). The
+   padding gives glyphs room inside the mask; the negative margin keeps the tight leading. */
+.line-mask {
   display: block;
   overflow: hidden;
   padding-block: 0.06em;
@@ -1021,7 +1050,7 @@ section {
   flex-direction: column-reverse;
 }
 
-.hero-line-inner {
+.line-mask-inner {
   display: block;
 }
 

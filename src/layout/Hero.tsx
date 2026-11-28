@@ -1,8 +1,9 @@
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Laptop from "../components/hero/Laptop";
+import MaskedLine from "../components/MaskedLine";
 import { HERO_WORDS } from "../constants";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,13 +44,6 @@ const closeUpPose = (laptop: HTMLElement) => {
 const scrollToWork = () =>
   document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
 
-/** One headline line that slides up from behind a mask on load. */
-const Line = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <span className={`hero-line ${className}`}>
-    <span className="hero-line-inner">{children}</span>
-  </span>
-);
-
 /** Words stacked vertically and stepped through; the first word is repeated so the loop is seamless. */
 const RotatingWord = () => (
   <span className="hero-word">
@@ -77,7 +71,7 @@ const Hero = () => {
           .timeline({ defaults: { ease: "expo.out" } })
           .from(".laptop", { ...closeUpPose(laptop), duration: ZOOM_SECONDS, ease: "expo.inOut" }, CLOSE_UP_SECONDS)
           .from(".hero-scrim", { opacity: 0, duration: 1.6, ease: "power2.inOut" }, CLOSE_UP_SECONDS + 0.4)
-          .from(".hero-line-inner", { yPercent: 110, duration: 1.3, stagger: 0.12 }, revealAt)
+          .from(".line-mask-inner", { yPercent: 110, duration: 1.3, stagger: 0.12 }, revealAt)
           .from(".hero-fade", { opacity: 0, y: 12, duration: 1, stagger: 0.1 }, revealAt + 0.6)
           .from(navbar, { autoAlpha: 0, y: -16, duration: 0.8, ease: "power2.out" }, zoomEndsAt);
 
@@ -103,16 +97,16 @@ const Hero = () => {
         <h1 className="sr-only">Make your {HERO_WORDS.join(", ")} come to life</h1>
         <div className="hero-headline" aria-hidden="true">
           <div className="hero-row">
-            <Line>Make your</Line>
-            <Line className="hero-line-end">
+            <MaskedLine>Make your</MaskedLine>
+            <MaskedLine className="hero-line-end">
               <RotatingWord />
-            </Line>
+            </MaskedLine>
           </div>
           <div className="hero-row hero-row-last">
             <p className="hero-caption hero-fade">
               Hi, I'm Luca, an ambitious React developer based in Madagascar.
             </p>
-            <Line className="hero-line-end">Come to life</Line>
+            <MaskedLine className="hero-line-end">Come to life</MaskedLine>
           </div>
         </div>
 

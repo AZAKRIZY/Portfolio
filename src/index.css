@@ -228,7 +228,8 @@
 html,
 body {
   width: 100dvw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll container, which breaks position: sticky. */
+  overflow-x: clip;
   background-color: var(--page);
   color: var(--fg);
   scroll-behavior: smooth;
@@ -496,27 +497,103 @@ section {
     }
   }
 
-  /* Approach: numbered steps. A faint rule sits above each one; .step-progress fills it on scroll. */
+  /* Approach: a 3D staircase beside the list of steps (Approach.tsx). */
+  .process {
+    @apply grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-16 md:items-start;
+  }
+
+  .stairs-stage {
+    /* The tilted stairs take less room than their flat layout box, so phones pull the list up. */
+    @apply flex justify-center -mb-16 md:mb-0 md:sticky md:top-[22vh];
+    perspective: 1600px;
+  }
+
+  /* --w is a block's width, --d its depth, --h the rise per step. */
+  .stairs {
+    --w: clamp(9rem, 22vw, 15rem);
+    --d: calc(var(--w) * 0.42);
+    --h: calc(var(--w) * 0.16);
+    --tilt-x: 0;
+    --tilt-y: 0;
+    @apply relative;
+    width: var(--w);
+    height: calc(var(--d) * var(--count));
+    transform-style: preserve-3d;
+    transform: rotateX(calc((56 + var(--tilt-x)) * 1deg)) rotateZ(calc((-36 + var(--tilt-y)) * 1deg));
+  }
+
+  /* Step i sits i blocks back and i + 1 rises high; the active one lifts and inverts. */
+  .stair {
+    --bh: calc((var(--i) + 1) * var(--h));
+    @apply absolute left-0;
+    top: calc((var(--count) - 1 - var(--i)) * var(--d));
+    width: var(--w);
+    height: var(--d);
+    transform-style: preserve-3d;
+  }
+
+  .stair-body {
+    @apply absolute inset-0;
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(0.3, 0.7, 0.3, 1);
+
+    .is-active & {
+      transform: translateZ(calc(var(--h) * 0.55));
+    }
+  }
+
+  .stair-face {
+    @apply absolute transition-colors duration-500;
+  }
+
+  .stair-top {
+    @apply inset-0 flex items-center justify-end font-medium tracking-tight;
+    padding-right: calc(var(--w) * 0.08);
+    font-size: calc(var(--d) * 0.6);
+    border-radius: calc(var(--w) * 0.03);
+    background: var(--cap-top);
+    color: color-mix(in srgb, var(--fg) 25%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transform: translateZ(var(--bh));
+
+    .is-active & {
+      background: var(--fg);
+      color: var(--page);
+    }
+  }
+
+  .stair-front {
+    @apply caption inset-x-0 top-full flex items-start justify-start overflow-hidden;
+    height: var(--bh);
+    padding: calc(var(--h) * 0.3) calc(var(--w) * 0.08);
+    background: var(--cap-side);
+    color: var(--cap-legend);
+    transform-origin: top;
+    transform: translateZ(var(--bh)) rotateX(-90deg);
+  }
+
+  .stair-side {
+    @apply right-0 top-0 h-full origin-right;
+    width: var(--bh);
+    background: color-mix(in srgb, var(--cap-side) 80%, black);
+    transform: translateZ(var(--bh)) rotateY(-90deg);
+  }
+
+  /* The steps: a faint rule above each one; .step-progress fills it on scroll. */
   .steps {
     @apply border-b border-fg/15;
   }
 
   .step {
-    @apply relative grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 border-t border-fg/15 py-8
-      md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10 md:py-14 md:items-start;
+    @apply relative flex flex-col gap-3 border-t border-fg/15 py-8 md:py-12;
   }
 
   .step-progress {
     @apply absolute -top-px left-0 h-px w-full origin-left bg-fg;
   }
 
-  /* Large, faint numerals give the list its rhythm without competing with the titles. */
   .step-number {
-    @apply text-5xl md:text-8xl font-medium leading-none tracking-tight text-fg/15;
-  }
-
-  .step-heading {
-    @apply flex flex-col gap-3;
+    @apply caption text-fg/50;
   }
 
   .step-outcome {
@@ -524,7 +601,7 @@ section {
   }
 
   .step-text {
-    @apply col-span-2 md:col-span-1 max-w-md text-fg/70 md:text-lg leading-relaxed;
+    @apply mt-1 max-w-md text-fg/70 md:text-lg leading-relaxed;
   }
 
   /* Stack: 3D keycaps on a tilted plate (TechStack.tsx). --s is a key's width, --h its height. */
